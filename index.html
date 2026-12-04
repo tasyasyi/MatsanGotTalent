@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6b45e8">
+<title>Matsan Got Talent — Your Talent, Your Stage</title>
+<style>
+:root{
+  --ink:#211b3b;--muted:#706b83;--purple:#7047e8;--pink:#ff5ca8;
+  --yellow:#ffd75e;--cyan:#57d9df;--paper:#fffdf9;--line:#eee8f7;
+  --shadow:0 18px 55px rgba(55,35,110,.12);--radius:24px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(238,232,247,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-.7px;font-size:19px}
+.brand-mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 8px 18px #7047e844}
+nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:750;color:#625b77}
+nav a:hover{color:var(--purple)}.nav-cta,.btn{border:0;border-radius:999px;background:var(--ink);color:white;padding:13px 19px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #211b3b25}
+.menu{display:none;background:white;border:1px solid var(--line);border-radius:12px;padding:9px}
+.hero{padding:72px 0 56px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:#f4eaff;right:-160px;top:-160px;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:#f1eaff;color:#6742d6;font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+h1{font-size:clamp(48px,7vw,86px);line-height:.94;letter-spacing:-5px;margin:20px 0 18px;font-weight:1000}
+.gradient{background:linear-gradient(100deg,var(--purple),var(--pink) 60%,#f4a900);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:510px;color:var(--muted);font-size:17px;line-height:1.75}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn.primary{background:linear-gradient(100deg,var(--purple),#9861ef)}
+.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}
+.hero-note{font-size:12px;color:#8b849c;margin-top:17px}
+.stage{min-height:410px;border-radius:36px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 10%,#ffdd75 0 4%,transparent 28%),linear-gradient(145deg,#6841d9,#a447c6 55%,#ff639e);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.stage:before,.stage:after{content:"";position:absolute;top:-100px;width:220px;height:560px;background:linear-gradient(180deg,#fff8bf99,transparent);filter:blur(12px);transform:rotate(28deg)}
+.stage:before{left:4%}.stage:after{right:4%;transform:rotate(-28deg)}
+.stage-content{position:relative;z-index:2;text-align:center;color:white;padding:35px}
+.stage-star{font-size:62px;filter:drop-shadow(0 8px 15px #381e6b66)}
+.stage-content strong{display:block;font-size:clamp(35px,5vw,58px);line-height:.95;letter-spacing:-2px;text-shadow:0 5px 20px #37145d55}
+.stage-content span{display:inline-block;margin-top:17px;background:var(--yellow);color:#4a347b;border-radius:99px;padding:9px 15px;font-size:11px;font-weight:950;letter-spacing:1.5px}
+.float{position:absolute;z-index:3;border-radius:18px;padding:12px 15px;background:white;box-shadow:var(--shadow);font-size:12px;font-weight:900}
+.float.one{left:18px;top:30px;transform:rotate(-7deg)}.float.two{right:16px;bottom:28px;transform:rotate(6deg)}
+section{padding:74px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}
+.kicker{font-size:11px;font-weight:950;color:var(--pink);letter-spacing:1.8px;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;line-height:1.05;margin:10px 0 12px}
+.section-head p{color:var(--muted);line-height:1.7;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{border:1px solid var(--line);border-radius:22px;padding:24px;background:white;box-shadow:0 8px 30px #34205b08}
+.feature .emoji{font-size:30px}.feature h3{margin:13px 0 7px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.tone-pink{background:#fff0f6}.tone-yellow{background:#fff9df}.tone-cyan{background:#eaffff}
+.two-col{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 8px;font-size:21px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.rules{display:grid;gap:13px}.rule{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.6;color:#5e5870}
+.rule b{flex:0 0 27px;height:27px;border-radius:9px;background:#f1eaff;color:var(--purple);display:grid;place-items:center}
+form{display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font-size:12px;font-weight:850}.field small{font-size:11px;color:#8b849c}
+input,select,textarea{width:100%;border:1px solid #e8e2f1;border-radius:12px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7047e81c}
+textarea{min-height:88px;resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{background:#fff8df;border:1px solid #ffedac;border-radius:13px;padding:12px 14px;color:#735d1d;font-size:11px;line-height:1.55}
+.status{display:none;border-radius:12px;padding:12px;font-size:12px;font-weight:750}.status.show{display:block;background:#e9fff5;color:#126b4a}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.toolbar input{max-width:270px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:17px;background:white}
+table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f8f5ff;color:#675d80;font-size:10px;letter-spacing:.8px;text-transform:uppercase}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;background:#f1eaff;color:#6742d6;padding:5px 9px;font-size:10px;font-weight:850}
+.empty{text-align:center;padding:28px;color:#8b849c;font-size:13px}
+.schedule{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.slot{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.slot .time{font-size:11px;color:var(--pink);font-weight:950;letter-spacing:1px}.slot h3{font-size:16px;margin:8px 0}.slot p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.gallery-card{min-height:205px;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.gallery-card:nth-child(1){background:linear-gradient(145deg,#f8b8d5,#ffe8a0)}.gallery-card:nth-child(2){background:linear-gradient(145deg,#9de9e8,#d6c2ff)}.gallery-card:nth-child(3){background:linear-gradient(145deg,#b8a3ff,#ffc4df)}
+.gallery-card .big{font-size:48px;align-self:flex-end}.gallery-card strong{font-size:18px}.gallery-card small{font-size:11px;color:#55476e}
+.cta{border-radius:30px;background:linear-gradient(110deg,#6841d9,#b34cc0 60%,#ff669d);padding:42px;color:white;text-align:center;position:relative;overflow:hidden}
+.cta h2{margin-top:0}.cta p{color:#f5eaff;max-width:520px;margin:0 auto 20px;line-height:1.6;font-size:14px}.cta .btn{background:var(--yellow);color:#46316f}
+footer{padding:30px 0 40px;color:#8b849c;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.menu{display:block}.nav-cta{display:none}nav.open{display:flex}.hero-grid,.two-col{grid-template-columns:1fr}.stage{min-height:330px}.features{grid-template-columns:1fr 1fr}.schedule{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.hero{padding:48px 0 35px}h1{letter-spacing:-3px}.lead{font-size:15px}.features,.schedule,.gallery{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.panel{padding:19px}.cta{padding:32px 20px}.foot{flex-direction:column;text-align:center}.stage{min-height:290px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span><span>MATSAN <span style="color:var(--pink)">GOT TALENT</span></span></a>
+    <nav id="navLinks"><a href="#home">Home</a><a href="#info">Info Lomba</a><a href="#daftar">Pendaftaran</a><a href="#peserta">Peserta</a><a href="#jadwal">Jadwal</a><a href="#galeri">Galeri</a></nav>
+    <a class="nav-cta" href="#daftar">Ikut Tampil ↗</a>
+    <button class="menu" id="menuBtn" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">✦ Panggung kreativitas siswa MTsN 1 Kota Serang</span>
+   <h1>YOUR TALENT,<br><span class="gradient">YOUR STAGE.</span></h1>
+   <p class="lead">Setiap orang punya keistimewaan. Sekarang waktunya tunjukkan bakat, berani berekspresi, dan jadi bagian dari keseruan MATSAN GOT TALENT!</p>
+   <div class="hero-actions"><a class="btn primary" href="#daftar">Daftar Sekarang <span>↗</span></a><a class="btn light" href="#info">Kenali Lomba ↓</a></div>
+   <p class="hero-note">MATSAN GOT TALENT · WONDERFEST 2026 · MTsN 1 KOTA SERANG</p>
+  </div>
+  <div class="stage" aria-label="Ilustrasi panggung warna-warni">
+   <div class="float one">🎤 SHOW YOUR SPARK!</div>
+   <div class="stage-content"><div class="stage-star">✦</div><strong>LET YOUR<br>TALENT SHINE</strong><span>THE STAGE IS YOURS</span></div>
+   <div class="float two">🌈 Be bold. Be you.</div>
+  </div>
+ </div>
+</section>
+
+<section id="info" style="background:#fff9fe">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">ABOUT THE EVENT</div><h2>One stage, <span class="gradient">endless talents.</span></h2><p>Ajang untuk merayakan keberanian, kreativitas, dan potensi siswa. Bukan hanya tentang menjadi pemenang, tetapi juga berani mencoba dan saling mengapresiasi.</p></div>
+  <div class="features">
+   <article class="feature tone-pink"><div class="emoji">🎤</div><h3>Show Your Talent</h3><p>Tampilkan kemampuan terbaikmu melalui penampilan yang positif dan kreatif.</p></article>
+   <article class="feature tone-yellow"><div class="emoji">🌟</div><h3>Be Confident</h3><p>Bangun rasa percaya diri dan pengalaman baru di atas panggung.</p></article>
+   <article class="feature tone-cyan"><div class="emoji">🤝</div><h3>Celebrate Together</h3><p>Dukung teman-teman dan ciptakan suasana kompetisi yang sportif.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="daftar">
+ <div class="wrap two-col">
+  <div>
+   <div class="kicker">JOIN THE SHOW</div><h2>Ready to <span class="gradient">shine?</span></h2>
+   <p class="sub">Isi data pendaftaran dengan benar. Pastikan kamu sudah membaca ketentuan lomba sebelum mengirimkan formulir.</p>
+   <div class="panel">
+    <h3>📌 Sebelum mendaftar</h3><div class="rules">
+     <div class="rule"><b>1</b><span>Pastikan nama dan kelas ditulis dengan benar.</span></div>
+     <div class="rule"><b>2</b><span>Jelaskan jenis bakat atau penampilan yang akan dibawakan.</span></div>
+     <div class="rule"><b>3</b><span>Panitia akan menghubungi peserta melalui narahubung kelas yang ditentukan.</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="panel">
+   <h3>Formulir Pendaftaran</h3><p class="sub">Isi seluruh kolom bertanda wajib.</p>
+   <div class="notice">Mode contoh: data yang dikirim disimpan di browser/perangkat ini saja. Agar panitia menerima pendaftaran dari semua siswa, hubungkan formulir ini ke Google Forms atau layanan database sebelum dipublikasikan.</div>
+   <form id="registerForm">
+    <div class="field"><label for="name">Nama lengkap *</label><input id="name" name="name" required maxlength="70" placeholder="Nama sesuai daftar kelas"></div>
+    <div class="form-row">
+     <div class="field"><label for="className">Kelas *</label><select id="className" required><option value="">Pilih kelas</option><option>7A</option><option>7B</option><option>7C</option><option>7D</option><option>7E</option><option>8A</option><option>8B</option><option>8C</option><option>8D</option><option>8E</option><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option></select></div>
+     <div class="field"><label for="kind">Jenis penampilan *</label><select id="kind" required><option value="">Pilih kategori</option><option>Menyanyi</option><option>Menari</option><option>Musik / Instrumen</option><option>Puisi / Storytelling</option><option>Stand-up / Komedi</option><option>Sulap / Atraksi aman</option><option> lainnya</option></select></div>
+    </div>
+    <div class="field"><label for="members">Nama anggota (jika kelompok)</label><textarea id="members" placeholder="Pisahkan nama dengan koma. Kosongkan jika tampil sendiri."></textarea></div>
+    <div class="field"><label for="description">Deskripsi penampilan *</label><textarea id="description" required maxlength="400" placeholder="Ceritakan singkat penampilan yang akan dibawakan."></textarea><small>Maksimal 400 karakter.</small></div>
+    <div class="field"><label for="contact">Kontak ketua / perwakilan (opsional)</label><input id="contact" maxlength="40" placeholder="Kontak yang dapat dihubungi panitia"><small>Jangan masukkan nomor pribadi jika tidak diperlukan. Data kontak jangan ditampilkan di daftar publik.</small></div>
+    <button class="btn primary" type="submit">Kirim Pendaftaran ✦</button>
+    <div class="status" id="formStatus" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="peraturan" style="background:#fff9fe">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">PLAY FAIR, SHINE BRIGHT</div><h2>Peraturan <span class="gradient">lomba.</span></h2><p>Contoh ketentuan awal yang perlu disesuaikan dan disahkan oleh panitia serta pembina.</p></div>
+  <div class="features">
+   <article class="feature"><div class="emoji">📝</div><h3>Pendaftaran</h3><p>Peserta merupakan siswa aktif MTsN 1 Kota Serang. Pendaftaran dilakukan sesuai batas waktu yang diumumkan panitia.</p></article>
+   <article class="feature"><div class="emoji">⏱️</div><h3>Durasi tampil</h3><p>Durasi penampilan mengikuti ketentuan teknis yang ditetapkan panitia. Peserta hadir sebelum giliran tampil.</p></article>
+   <article class="feature"><div class="emoji">💜</div><h3>Isi penampilan</h3><p>Penampilan wajib positif, sopan, tidak mengandung unsur perundungan, diskriminasi, atau hal berbahaya.</p></article>
+   <article class="feature"><div class="emoji">🎧</div><h3>Perlengkapan</h3><p>Kebutuhan musik atau properti disampaikan kepada panitia lebih awal dan harus mendapat persetujuan.</p></article>
+   <article class="feature"><div class="emoji">🤝</div><h3>Sportivitas</h3><p>Peserta wajib menghormati peserta lain, juri, panitia, dan seluruh warga madrasah.</p></article>
+   <article class="feature"><div class="emoji">📣</div><h3>Keputusan juri</h3><p>Penilaian juri bersifat final. Teknis dan kriteria penilaian diumumkan sebelum perlombaan.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="peserta">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">MEET THE TALENTS</div><h2>Daftar <span class="gradient">peserta.</span></h2><p>Daftar ini menampilkan data contoh atau data yang tersimpan pada browser yang sedang digunakan.</p></div>
+  <div class="toolbar"><span class="pill" id="participantCount">0 peserta</span><input id="searchParticipant" placeholder="Cari nama atau kelas..." aria-label="Cari peserta"></div>
+  <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama / Kelompok</th><th>Kelas</th><th>Kategori</th></tr></thead><tbody id="participantRows"><tr><td colspan="4" class="empty">Belum ada pendaftaran di perangkat ini.</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section id="jadwal" style="background:#fff9fe">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">SAVE THE MOMENT</div><h2>Jadwal <span class="gradient">penampilan.</span></h2><p>Jadwal berikut masih berupa template. Perbarui setelah susunan peserta dan waktu tampil ditetapkan.</p></div>
+  <div class="schedule">
+   <article class="slot"><div class="time">SESI 01 · [TANGGAL]</div><h3>Registrasi ulang</h3><p>[Jam mulai–selesai] · Konfirmasi kehadiran peserta kepada panitia.</p></article>
+   <article class="slot"><div class="time">SESI 02 · [TANGGAL]</div><h3>Persiapan panggung</h3><p>[Jam mulai–selesai] · Pengecekan audio, properti, dan urutan tampil.</p></article>
+   <article class="slot"><div class="time">SESI 03 · [TANGGAL]</div><h3>Showtime!</h3><p>[Jam mulai–selesai] · Penampilan peserta dan penilaian juri.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="galeri">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">CAPTURE THE MOMENT</div><h2>Little moments, <span class="gradient">big memories.</span></h2><p>Galeri akan diisi foto kegiatan setelah mendapat izin dokumentasi dari pihak terkait.</p></div>
+  <div class="gallery">
+   <div class="gallery-card"><div class="big">🎙️</div><div><strong>On the stage</strong><br><small>Foto penampilan peserta</small></div></div>
+   <div class="gallery-card"><div class="big">💃</div><div><strong>Show your moves</strong><br><small>Foto momen kreativitas</small></div></div>
+   <div class="gallery-card"><div class="big">🏆</div><div><strong>Celebrate talent</strong><br><small>Foto apresiasi dan pemenang</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap"><div class="cta"><h2>The spotlight is waiting for you!</h2><p>Jangan ragu untuk mencoba. Setiap bakat layak mendapat ruang untuk bersinar.</p><a class="btn" href="#daftar">I'm ready to shine ✦</a></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><strong>MATSAN GOT TALENT · WONDERFEST 2026</strong><span>MTsN 1 Kota Serang · Made for creativity ✦</span></div></footer>
+
+<script>
+const STORAGE_KEY = "matsanGotTalentRegistrations";
+const form = document.getElementById("registerForm");
+const statusBox = document.getElementById("formStatus");
+const rows = document.getElementById("participantRows");
+const count = document.getElementById("participantCount");
+const search = document.getElementById("searchParticipant");
+
+function getRegistrations(){
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function renderParticipants(){
+  const q = search.value.trim().toLowerCase();
+  const all = getRegistrations();
+  const filtered = all.filter(p => `${p.name} ${p.className} ${p.kind}`.toLowerCase().includes(q));
+  count.textContent = `${all.length} peserta`;
+  if(!filtered.length){
+    rows.innerHTML = `<tr><td colspan="4" class="empty">${all.length ? "Peserta tidak ditemukan." : "Belum ada pendaftaran di perangkat ini."}</td></tr>`;
+    return;
+  }
+  rows.innerHTML = filtered.map((p,i) => `<tr><td>${i+1}</td><td><strong>${escapeHTML(p.name)}</strong>${p.members ? `<br><small>Kelompok: ${escapeHTML(p.members)}</small>` : ""}</td><td>${escapeHTML(p.className)}</td><td><span class="pill">${escapeHTML(p.kind)}</span></td></tr>`).join("");
+}
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch]));
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const participant = {
+    name: document.getElementById("name").value.trim(),
+    className: document.getElementById("className").value,
+    kind: document.getElementById("kind").value,
+    members: document.getElementById("members").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    contact: document.getElementById("contact").value.trim(),
+    createdAt: new Date().toISOString()
+  };
+  if(!participant.name || !participant.className || !participant.kind || !participant.description) return;
+  const registrations = getRegistrations();
+  registrations.push(participant);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+  form.reset();
+  statusBox.textContent = "Pendaftaran tersimpan di browser ini. Untuk mengirim data ke panitia, hubungkan formulir ke Google Forms atau database.";
+  statusBox.classList.add("show");
+  renderParticipants();
+});
+search.addEventListener("input", renderParticipants);
+document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open")));
+renderParticipants();
+</script>
+</body>
+</html>
